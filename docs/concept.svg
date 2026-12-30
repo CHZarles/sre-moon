@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="520" viewBox="0 0 1080 520" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect width="1080" height="520" fill="#0f172a"/>
+  <text x="540" y="52" text-anchor="middle" font-size="30" font-weight="700" fill="#f8fafc">sre-moon · 在正在输入的命令上学运维</text>
+  <text x="540" y="84" text-anchor="middle" font-size="16" fill="#94a3b8">纯 MoonBit 核心：不执行命令、不联网、本地索引即时解释</text>
+
+  <!-- shell input -->
+  <rect x="40" y="140" width="300" height="210" rx="14" fill="#1e293b" stroke="#334155"/>
+  <text x="190" y="176" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">① Shell 输入（不回车）</text>
+  <rect x="64" y="196" width="252" height="44" rx="8" fill="#020617"/>
+  <text x="80" y="224" font-size="19" font-family="ui-monospace, Menlo, monospace" fill="#4ade80">$ ss -lntp▌</text>
+  <text x="190" y="278" text-anchor="middle" font-size="14" fill="#94a3b8">薄 shell 钩子只传当前行</text>
+  <text x="190" y="302" text-anchor="middle" font-size="14" fill="#94a3b8">zsh / bash 按键绑定，几十行</text>
+  <text x="190" y="330" text-anchor="middle" font-size="13" fill="#64748b">原命令仍可编辑，不被执行</text>
+
+  <path d="M348 245 H412" stroke="#38bdf8" stroke-width="3" marker-end="url(#arr)"/>
+
+  <!-- moonbit core -->
+  <rect x="420" y="120" width="300" height="250" rx="14" fill="#172554" stroke="#38bdf8" stroke-width="2"/>
+  <text x="570" y="156" text-anchor="middle" font-size="18" font-weight="700" fill="#bae6fd">② MoonBit core（纯 MoonBit）</text>
+  <text x="570" y="196" text-anchor="middle" font-size="15" fill="#e0f2fe">分词 tokenize · 管道/重定向识别</text>
+  <text x="570" y="228" text-anchor="middle" font-size="15" fill="#e0f2fe">组合短选项展开 -lntp → -l -n -t -p</text>
+  <text x="570" y="260" text-anchor="middle" font-size="15" fill="#e0f2fe">sudo / env / 子命令 unwrap</text>
+  <text x="570" y="292" text-anchor="middle" font-size="15" fill="#e0f2fe">本地索引：89 命令 · 185 参数解释</text>
+  <text x="570" y="324" text-anchor="middle" font-size="15" fill="#e0f2fe">补全候选 · 知识卡搜索</text>
+  <text x="570" y="354" text-anchor="middle" font-size="13" fill="#7dd3fc">无 FFI · 无网络 · 未知命令如实报告</text>
+
+  <path d="M728 245 H792" stroke="#38bdf8" stroke-width="3" marker-end="url(#arr)"/>
+
+  <!-- output -->
+  <rect x="800" y="140" width="240" height="210" rx="14" fill="#1e293b" stroke="#334155"/>
+  <text x="920" y="176" text-anchor="middle" font-size="17" font-weight="700" fill="#e2e8f0">③ 行内解释 / 补全</text>
+  <text x="824" y="212" font-size="15" fill="#4ade80">-l 只看监听</text>
+  <text x="824" y="242" font-size="15" fill="#4ade80">-n 数字地址和端口</text>
+  <text x="824" y="272" font-size="15" fill="#4ade80">-t TCP 套接字</text>
+  <text x="824" y="302" font-size="15" fill="#4ade80">-p 显示进程</text>
+  <text x="920" y="334" text-anchor="middle" font-size="13" fill="#64748b">看懂了再决定回不回车</text>
+
+  <text x="540" y="430" text-anchor="middle" font-size="15" fill="#cbd5e1">explain 逐参数解释 · preview 一行预览 · complete 补全 · search 知识卡</text>
+  <text x="540" y="462" text-anchor="middle" font-size="14" fill="#94a3b8">移植自作者本人 sretool（Python 版）核心逻辑与索引数据 · MIT</text>
+  <text x="540" y="490" text-anchor="middle" font-size="13" fill="#64748b">路线图：完整 shell 集成 / TUI / GUI / AI 解释（本概念版未带入）</text>
+
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+</svg>
