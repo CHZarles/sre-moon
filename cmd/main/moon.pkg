@@ -1,0 +1,6 @@
+import {
+  "CHZarles/sre-moon/core",
+  "moonbitlang/core/env",
+}
+
+pkgtype(kind: "executable")
