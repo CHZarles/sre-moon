@@ -1,18 +1,25 @@
 ///| Tokenizer and index lookup for sre-moon.
 ///
+
 ///| Ported from sretool's `words()` / `unwrap()` / `options()` in
+
 ///| sretool/commands.py. Pure MoonBit: no shell evaluation, ever —
+
 ///| unknown programs are reported as unknown, never executed.
 
 ///|
 /// Shell operators we recognise and explain instead of treating as words.
 pub let operators : Array[(String, String)] = [
-  ("2>&1", "把标准错误指向此时的标准输出；重定向的顺序很重要"),
+  (
+    "2>&1", "把标准错误指向此时的标准输出；重定向的顺序很重要",
+  ),
   ("|&", "合并标准错误与输出后传给右侧"),
   ("||", "前一条失败才运行下一条"),
   ("&&", "前一条成功才运行下一条"),
   (">>", "追加写入目标文件"),
-  ("|", "将左侧标准输出送到右侧标准输入（默认不含错误输出）"),
+  (
+    "|", "将左侧标准输出送到右侧标准输入（默认不含错误输出）",
+  ),
   (";", "顺序执行，不检查前一条是否成功"),
   ("&", "让前一条在后台运行"),
   (">", "覆盖写入目标文件，可能丢失内容"),
@@ -102,8 +109,11 @@ pub fn tokenize(line : String) -> Array[String] {
   }
   // fold a trailing `2 > & 1` back into the `2>&1` operator
   let m = tokens.length()
-  if m >= 4 && tokens[m - 4] == "2" && tokens[m - 3] == ">" &&
-    tokens[m - 2] == "&" && tokens[m - 1] == "1" {
+  if m >= 4 &&
+    tokens[m - 4] == "2" &&
+    tokens[m - 3] == ">" &&
+    tokens[m - 2] == "&" &&
+    tokens[m - 1] == "1" {
     let folded : Array[String] = []
     for j in 0..<(m - 4) {
       folded.push(tokens[j])
@@ -158,7 +168,9 @@ pub fn option_desc(cmd : String, flag : String) -> String? {
       }
     }
   }
-  if flag == "--help" && head != "ipconfig" && head != "ifconfig" &&
+  if flag == "--help" &&
+    head != "ipconfig" &&
+    head != "ifconfig" &&
     head != "networksetup" {
     return Some("查看该命令的帮助（具体支持取决于工具）")
   }
@@ -175,7 +187,9 @@ pub fn known_flags(cmd : String) -> Array[String] {
       flags.push(name)
     }
   }
-  if head != "ipconfig" && head != "ifconfig" && head != "networksetup" &&
+  if head != "ipconfig" &&
+    head != "ifconfig" &&
+    head != "networksetup" &&
     !flags.contains("--help") {
     flags.push("--help")
   }
@@ -202,8 +216,10 @@ fn is_env_assignment(token : String) -> Bool {
       seen_eq = true
       break
     }
-    if !((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || c == '_' ||
-        (idx > 0 && c >= '0' && c <= '9')) {
+    if !((c >= 'A' && c <= 'Z') ||
+      (c >= 'a' && c <= 'z') ||
+      c == '_' ||
+      (idx > 0 && c >= '0' && c <= '9')) {
       return false
     }
     idx += 1
@@ -223,7 +239,10 @@ pub fn unwrap(tokens : Array[String]) -> (String, Array[String]) {
   let mut i = 0
   while i < n {
     let t = tokens[i]
-    if is_env_assignment(t) || t == "env" || t == "command" || t == "time" ||
+    if is_env_assignment(t) ||
+      t == "env" ||
+      t == "command" ||
+      t == "time" ||
       t == "sudo" {
       i += 1
       if t == "sudo" {
@@ -251,8 +270,9 @@ pub fn unwrap(tokens : Array[String]) -> (String, Array[String]) {
   }
   let flags : Array[String] = []
   if cmd == "ip" {
-    while rest.length() > 0 && option_desc("ip", rest[0]) is Some(_) &&
-      rest[0].has_prefix("-") {
+    while rest.length() > 0 &&
+          option_desc("ip", rest[0]) is Some(_) &&
+          rest[0].has_prefix("-") {
       flags.push(rest[0])
       rest.remove(0) |> ignore
     }

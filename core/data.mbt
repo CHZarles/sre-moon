@@ -1,10 +1,17 @@
 ///| Command / option index data.
+
 ///|
+
 ///| Ported (translated) from Charles's sretool project
+
 ///| (/Users/charles/Documents/sretool, sretool/commands.py DATA table,
+
 ///| 275 rows) on 2026-12-30 for the MoonBit hackathon. The original
+
 ///| project is Charles's own work; this port keeps the same Chinese
+
 ///| explanations and is released under MIT (see LICENSE / README).
+
 ///| Regenerate with scripts/gen_data.py if the upstream table changes.
 
 ///|
@@ -17,12 +24,18 @@ pub let commands : Array[(String, String)] = [
   ("whoami", "显示当前有效用户的名称"),
   ("id", "查看用户和所属组"),
   ("uname", "查看内核与机器信息"),
-  ("ulimit", "查询或修改当前 Shell 的资源限制，传入新值会变更限制"),
+  (
+    "ulimit", "查询或修改当前 Shell 的资源限制，传入新值会变更限制",
+  ),
   ("findmnt", "查看 Linux 挂载关系"),
   ("sysctl", "查看内核参数；赋值可能改变系统行为"),
-  ("vm_stat", "查看 macOS 虚拟内存页统计，注意页大小及累计计数"),
+  (
+    "vm_stat", "查看 macOS 虚拟内存页统计，注意页大小及累计计数",
+  ),
   ("launchctl", "管理 macOS 的 launchd 任务"),
-  ("launchctl list", "列出当前域的任务，包含进程和最近退出信息"),
+  (
+    "launchctl list", "列出当前域的任务，包含进程和最近退出信息",
+  ),
   ("sw_vers", "查看 macOS 版本信息"),
   ("scutil", "查看或管理 macOS 系统配置"),
   ("openssl", "使用 OpenSSL 工具，注意保护私钥文件"),
@@ -30,22 +43,32 @@ pub let commands : Array[(String, String)] = [
   ("timedatectl", "查看或管理 systemd 主机的时间及同步状态"),
   ("date", "显示日期时间，传入设置参数可能改变系统时钟"),
   ("scp", "在本地和远端之间复制文件，可能覆盖目标"),
-  ("sudo", "以其他用户（通常是 root）权限执行；先核对后续动作"),
+  (
+    "sudo", "以其他用户（通常是 root）权限执行；先核对后续动作",
+  ),
   ("systemctl", "查看或管理 systemd 单元"),
   ("systemctl status", "查看单元当前状态、主进程及最近日志"),
   ("systemctl show", "显示单元实际属性"),
   ("systemctl cat", "展示单元文件及覆盖片段"),
   ("systemctl list-units", "列出已加载的单元"),
   ("systemctl restart", "变更：停止再启动服务，可能中断连接"),
-  ("systemctl reload", "变更：让服务重读配置，是否无损取决于实现"),
-  ("systemctl enable", "变更：配置开机等场景下的激活关系，不等于立即启动"),
+  (
+    "systemctl reload", "变更：让服务重读配置，是否无损取决于实现",
+  ),
+  (
+    "systemctl enable", "变更：配置开机等场景下的激活关系，不等于立即启动",
+  ),
   ("systemctl stop", "变更：停止单元，可能中断业务"),
   ("journalctl", "查询 systemd 日志"),
   ("ps", "查看进程快照"),
   ("top", "动态查看进程及资源使用情况"),
-  ("uptime", "查看运行时长与 1、5、15 分钟平均负载；不是 CPU 百分比"),
+  (
+    "uptime", "查看运行时长与 1、5、15 分钟平均负载；不是 CPU 百分比",
+  ),
   ("free", "查看 Linux 内存，优先看 available 而非 free"),
-  ("vmstat", "观察运行队列、换页与 CPU 时间；Linux 首行通常是启动以来的平均值"),
+  (
+    "vmstat", "观察运行队列、换页与 CPU 时间；Linux 首行通常是启动以来的平均值",
+  ),
   ("iostat", "观察块设备吞吐和延迟"),
   ("df", "查看挂载文件系统的整体空间"),
   ("du", "汇总可见文件占用，大目录遍历有 I/O 成本"),
@@ -61,9 +84,13 @@ pub let commands : Array[(String, String)] = [
   ("ip link", "查看或管理链路接口"),
   ("ip link show", "查看网卡和链路状态"),
   ("ipconfig", "macOS：查询接口的 IP 配置和 DHCP 信息"),
-  ("ipconfig getifaddr", "查看指定接口的 IPv4 地址；未配置时可能没有输出"),
+  (
+    "ipconfig getifaddr", "查看指定接口的 IPv4 地址；未配置时可能没有输出",
+  ),
   ("ipconfig getsummary", "查看指定接口的 IP 配置摘要"),
-  ("ipconfig getoption", "读取 DHCP 选项，例如 router（路由器地址）"),
+  (
+    "ipconfig getoption", "读取 DHCP 选项，例如 router（路由器地址）",
+  ),
   ("ipconfig ifcount", "查看系统可配置的接口数量"),
   ("ipconfig getpacket", "查看收到的 DHCP 报文，分享前请脱敏"),
   ("ifconfig", "macOS：查看或配置网络接口"),
@@ -104,9 +131,15 @@ pub let commands : Array[(String, String)] = [
 /// (command, flag, explanation) rows. Subcommands inherit the
 /// options of their first word (see option_desc in explain.mbt).
 pub let options : Array[(String, String, String)] = [
-  ("claude", "--allow-dangerously-skip-permissions", "允许在会话中选择绕过权限检查的模式；仅此开关不会默认开启。只在隔离环境考虑使用"),
-  ("claude", "--dangerously-skip-permissions", "高风险：直接绕过权限确认，可能未经审核就改文件或执行命令；不要在生产机使用"),
-  ("claude", "--bare", "精简启动，跳过部分自动加载（例如 hooks）；以当前版本帮助为准"),
+  (
+    "claude", "--allow-dangerously-skip-permissions", "允许在会话中选择绕过权限检查的模式；仅此开关不会默认开启。只在隔离环境考虑使用",
+  ),
+  (
+    "claude", "--dangerously-skip-permissions", "高风险：直接绕过权限确认，可能未经审核就改文件或执行命令；不要在生产机使用",
+  ),
+  (
+    "claude", "--bare", "精简启动，跳过部分自动加载（例如 hooks）；以当前版本帮助为准",
+  ),
   ("claude", "--strict-mcp-config", "只采用显式指定的 MCP 配置"),
   ("claude", "--model", "指定使用的模型"),
   ("claude", "--continue", "继续最近会话"),
@@ -115,10 +148,14 @@ pub let options : Array[(String, String, String)] = [
   ("claude", "--permission-mode", "选择权限确认策略"),
   ("ssh", "-p", "下一个参数是远端端口，不是本地端口"),
   ("ssh", "-i", "指定身份文件路径，不要粘贴密钥内容"),
-  ("ssh", "-v", "输出连接和认证调试信息；分享前清理主机名及路径"),
+  (
+    "ssh", "-v", "输出连接和认证调试信息；分享前清理主机名及路径",
+  ),
   ("ssh", "-vv", "增加调试细节"),
   ("ssh", "-vvv", "输出最详细调试信息"),
-  ("ssh", "-G", "展开客户端最终配置而不建立 SSH 会话；配置的 Match exec 仍可能运行"),
+  (
+    "ssh", "-G", "展开客户端最终配置而不建立 SSH 会话；配置的 Match exec 仍可能运行",
+  ),
   ("ssh", "-J", "通过跳板机建立连接"),
   ("ssh", "-L", "在本地监听并经远端转发，注意绑定地址"),
   ("ssh", "-N", "不执行远端命令，常用于转发"),
@@ -163,7 +200,9 @@ pub let options : Array[(String, String, String)] = [
   ("journalctl", "--no-pager", "不进入翻页器"),
   ("journalctl", "--disk-usage", "显示日志文件占用"),
   ("journalctl", "--follow", "持续跟踪新日志"),
-  ("ps", "aux", "BSD 风格：列出几乎所有进程并展示用户及资源占用"),
+  (
+    "ps", "aux", "BSD 风格：列出几乎所有进程并展示用户及资源占用",
+  ),
   ("ps", "-e", "选择全部进程"),
   ("ps", "-f", "显示完整格式"),
   ("ps", "-o", "自选输出字段"),
@@ -188,7 +227,9 @@ pub let options : Array[(String, String, String)] = [
   ("lsof", "-i", "按网络地址筛选"),
   ("lsof", "-P", "显示端口号，不转换成服务名"),
   ("lsof", "-n", "不解析主机名"),
-  ("lsof", "+L1", "筛选链接数小于 1 的已打开文件，常用于找已删除仍占空间的文件"),
+  (
+    "lsof", "+L1", "筛选链接数小于 1 的已打开文件，常用于找已删除仍占空间的文件",
+  ),
   ("ss", "-l", "只看监听或等待接收的套接字"),
   ("ss", "-t", "TCP 套接字"),
   ("ss", "-u", "UDP 套接字"),
@@ -205,7 +246,9 @@ pub let options : Array[(String, String, String)] = [
   ("ifconfig", "-a", "显示所有接口的详细信息"),
   ("ifconfig", "-u", "配合 -l 或 -a，只看标记为 UP 的接口"),
   ("ifconfig", "-d", "配合 -l 或 -a，只看标记为 DOWN 的接口"),
-  ("networksetup", "-listallhardwareports", "查看硬件端口和接口名的对应关系"),
+  (
+    "networksetup", "-listallhardwareports", "查看硬件端口和接口名的对应关系",
+  ),
   ("networksetup", "-listallnetworkservices", "列出网络服务名"),
   ("networksetup", "-getinfo", "查看指定网络服务的 IP 配置"),
   ("netstat", "-r", "查看路由表"),
@@ -246,7 +289,9 @@ pub let options : Array[(String, String, String)] = [
   ("grep", "--color", "控制匹配高亮"),
   ("awk", "-F", "指定字段分隔符"),
   ("sed", "-n", "抑制默认打印"),
-  ("sed", "-i", "变更：原地编辑文件，GNU 与 BSD 的备份参数不同"),
+  (
+    "sed", "-i", "变更：原地编辑文件，GNU 与 BSD 的备份参数不同",
+  ),
   ("sort", "-r", "反向排序"),
   ("sort", "-n", "按数值排序"),
   ("sort", "-h", "识别带单位的容量值，依赖版本"),

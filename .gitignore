@@ -1,3 +1,4 @@
 _build/
 *.exe
 .DS_Store
+pkg.generated.mbti
